@@ -4,6 +4,7 @@ const { CHECKS, CHECK_GROUPS } = require('../services/checks');
 const { runAudit } = require('../services/audit');
 const { buildPdf } = require('../services/pdf');
 const { AuditError } = require('../services/fetcher');
+const { AUTHOR, TOOL, referenceId } = require('../config/site');
 
 const router = express.Router();
 
@@ -30,6 +31,9 @@ router.post('/audit', async (req, res, next) => {
     res.render('report', {
       title: `${report.host} SEO audit`,
       report,
+      author: AUTHOR,
+      tool: TOOL,
+      referenceId: referenceId(report.finalUrl),
       badge: {
         pass: 'bg-emerald-500/10 text-emerald-300 ring-emerald-400/30',
         warn: 'bg-amber-500/10 text-amber-300 ring-amber-400/30',

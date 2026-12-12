@@ -2,6 +2,8 @@
 
 const PDFDocument = require('pdfkit');
 
+const { AUTHOR, TOOL, referenceId } = require('../config/site');
+
 const STATUS_COLORS = {
   pass: '#059669',
   warn: '#b45309',
@@ -19,8 +21,9 @@ function buildPdf(report) {
       margins: { top: 48, bottom: 48, left: 48, right: 48 },
       info: {
         Title: `SEO audit - ${report.host}`,
-        Author: 'SEO Audit Dashboard',
+        Author: AUTHOR.name,
         Subject: report.finalUrl,
+        Keywords: `SEO audit, ${report.host}, ${AUTHOR.email}`,
       },
     });
 
@@ -28,6 +31,8 @@ function buildPdf(report) {
     doc.on('data', (chunk) => chunks.push(chunk));
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     doc.on('error', reject);
+
+    const reference = referenceId(report.finalUrl);
 
     const left = doc.page.margins.left;
     const width = doc.page.width - left - doc.page.margins.right;
@@ -45,6 +50,7 @@ function buildPdf(report) {
       `Checked on ${new Date(report.checkedAt).toISOString().slice(0, 16).replace('T', ' ')} UTC`,
       { width },
     );
+    doc.fontSize(9).text(`Reference ${reference}  |  Tool version ${TOOL.version}`, { width });
     doc.moveDown(1);
 
     // Score block
@@ -99,19 +105,44 @@ function buildPdf(report) {
       });
     });
 
+    // About the tool and how to get in touch.
+    ensureSpace(110);
+    doc.moveDown(1);
+    doc.font('Helvetica-Bold').fontSize(11).fillColor(INK).text('ABOUT THIS REPORT');
+    doc.moveDown(0.3);
+    doc.font('Helvetica').fontSize(9).fillColor('#475569').text(TOOL.about, { width });
+    doc.moveDown(0.3);
+    doc.text(TOOL.scoreNote, { width });
+    doc.moveDown(0.4);
+    doc.font('Helvetica-Bold').fillColor(INK).text(TOOL.contactNote, { width });
+    doc.font('Helvetica').fillColor(MUTED).text(`Name: ${AUTHOR.name}`, { width });
+    doc.text(`Email: ${AUTHOR.email}`, { width });
+    doc.text(`GitHub: ${AUTHOR.github}`, { width });
+    doc.text(`Reference: ${reference}  |  Tool version ${TOOL.version}`, { width });
+
     // Footer on every page
     const range = doc.bufferedPageRange();
     for (let index = range.start; index < range.start + range.count; index += 1) {
       doc.switchToPage(index);
       doc
         .font('Helvetica')
-        .fontSize(8)
+        .fontSize(7.5)
         .fillColor('#94a3b8')
         .text(
-          `SEO Audit Dashboard  |  ${report.host}  |  page ${index + 1} of ${range.count}`,
+          `${AUTHOR.name}  |  ${AUTHOR.email}  |  ${AUTHOR.github}`,
           left,
-          doc.page.height - 32,
-          { width, align: 'center' },
+          doc.page.height - 72,
+          { width, align: 'center', lineBreak: false },
+        );
+      doc
+        .font('Helvetica')
+        .fontSize(7.5)
+        .fillColor('#94a3b8')
+        .text(
+          `SEO Audit Dashboard v${TOOL.version}  |  ${report.host}  |  ${reference}  |  page ${index + 1} of ${range.count}`,
+          left,
+          doc.page.height - 60,
+          { width, align: 'center', lineBreak: false },
         );
     }
 

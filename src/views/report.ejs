@@ -16,6 +16,7 @@
           <span>Words <strong class="text-slate-200"><%= report.wordCount %></strong></span>
           <span>Links <strong class="text-slate-200"><%= report.linksChecked %></strong></span>
           <span>Redirects <strong class="text-slate-200"><%= report.redirects.length %></strong></span>
+          <span>Reference <strong class="text-slate-200"><%= referenceId %></strong></span>
         </div>
       </div>
 
@@ -77,10 +78,25 @@
 
   <section class="neon-card mt-8 p-5">
     <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-slate-300">How the score works</h2>
-    <p class="mt-2 text-sm text-slate-400">
-      Each check has a weight. A pass earns the full weight, a warning earns half, and a fail earns zero.
-      The score is the total earned out of 100. Core Web Vitals need a real browser, so they do not change the score.
-    </p>
+    <p class="mt-2 text-sm text-slate-400"><%= tool.scoreNote %></p>
+  </section>
+
+  <section class="neon-frame mt-4 p-5">
+    <h2 class="neon-subtitle text-xs font-bold uppercase tracking-[0.2em]">About this tool &amp; contact</h2>
+    <p class="mt-2 text-sm text-slate-400"><%= tool.about %></p>
+    <p class="mt-3 text-sm text-slate-300"><%= tool.contactNote %></p>
+    <ul class="mt-4 space-y-1 text-sm text-slate-400">
+      <li>Name <strong class="text-slate-100"><%= author.name %></strong></li>
+      <li>
+        Email
+        <a class="text-cyan-300 hover:text-cyan-200" href="mailto:<%= author.email %>?subject=SEO audit <%= referenceId %>"><%= author.email %></a>
+      </li>
+      <li>
+        GitHub
+        <a class="text-cyan-300 hover:text-cyan-200" href="<%= author.github %>" target="_blank" rel="noopener"><%= author.github.replace('https://', '') %></a>
+      </li>
+      <li>Tool version <strong class="text-slate-100"><%= tool.version %></strong> &middot; Reference <strong class="text-slate-100"><%= referenceId %></strong></li>
+    </ul>
   </section>
 
   <div class="mt-8">
