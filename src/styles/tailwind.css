@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050914;
+    background-image:
+      radial-gradient(60rem 40rem at 50% -10%, rgba(34, 211, 238, 0.12), transparent 70%),
+      radial-gradient(50rem 30rem at 90% 10%, rgba(192, 38, 211, 0.1), transparent 70%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .neon-card {
+    border-radius: 1rem;
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(8, 13, 26, 0.9));
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.06);
+  }
+
+  .neon-frame {
+    border-radius: 1rem;
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(8, 13, 26, 0.92));
+    box-shadow:
+      0 0 26px rgba(168, 85, 247, 0.16),
+      inset 0 0 24px rgba(56, 189, 248, 0.06);
+  }
+
+  .neon-title {
+    background: linear-gradient(90deg, #67e8f9, #a5b4fc 45%, #f0abfc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .neon-subtitle {
+    background: linear-gradient(90deg, #22d3ee, #818cf8 60%, #e879f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-neon {
+    border-radius: 0.75rem;
+    border: 1px solid rgba(165, 180, 252, 0.5);
+    background: linear-gradient(90deg, #0891b2, #4f46e5 55%, #c026d3);
+    box-shadow: 0 0 22px rgba(99, 102, 241, 0.4);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: box-shadow 150ms ease, transform 150ms ease;
+  }
+
+  .btn-neon:hover {
+    box-shadow: 0 0 34px rgba(168, 85, 247, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .neon-input {
+    border-radius: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 23, 42, 0.75);
+    color: #e2e8f0;
+  }
+
+  .neon-input::placeholder {
+    color: #64748b;
+  }
+
+  .neon-input:focus {
+    outline: none;
+    border-color: rgba(34, 211, 238, 0.7);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  }
+
+  .orb {
+    background: radial-gradient(
+      circle at 32% 28%,
+      rgba(34, 211, 238, 0.5),
+      rgba(79, 70, 229, 0.35) 45%,
+      rgba(192, 38, 211, 0.28) 68%,
+      transparent 74%
+    );
+    box-shadow:
+      0 0 60px rgba(99, 102, 241, 0.35),
+      inset 0 0 40px rgba(34, 211, 238, 0.25);
+  }
+}

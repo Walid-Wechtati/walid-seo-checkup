@@ -1,0 +1,78 @@
+<%- include('partials/head') %>
+
+<main class="mx-auto max-w-3xl px-4 pb-16 pt-12">
+  <header class="text-center">
+    <p class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
+      <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+      SEO Audit Dashboard
+    </p>
+    <h1 class="neon-title mt-5 text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-4xl">
+      Check the SEO health<br />of any page
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-sm text-slate-400">
+      Enter a page URL. The engine reads the page and reports what helps or blocks search engines,
+      with a clear score and a list of fixes.
+    </p>
+  </header>
+
+  <form action="/audit" method="post" class="neon-frame mt-8 p-5">
+    <label for="url" class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">Page URL</label>
+    <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+      <input
+        id="url"
+        name="url"
+        type="text"
+        inputmode="url"
+        required
+        value="<%= url %>"
+        placeholder="https://example.com/page"
+        class="neon-input w-full px-4 py-3 text-sm"
+      />
+      <button type="submit" class="btn-neon px-6 py-3 text-sm uppercase tracking-wide">
+        Run audit
+      </button>
+    </div>
+    <p class="mt-3 text-xs text-slate-500">
+      <span class="text-cyan-300"><%= checks.length %> checks</span>:
+      meta tags, content structure, technical and indexing, links health, media and performance, AI and social.
+    </p>
+
+    <% if (error) { %>
+      <p class="mt-3 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300"><%= error %></p>
+    <% } %>
+  </form>
+
+  <div class="relative mx-auto my-10 flex h-40 w-40 items-center justify-center">
+    <div class="orb absolute inset-0 rounded-full"></div>
+    <div class="absolute inset-3 rounded-full border border-cyan-300/20"></div>
+    <div class="absolute inset-6 rounded-full border border-fuchsia-300/20"></div>
+    <div class="relative text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-cyan-200">SEO</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-fuchsia-200">Scanner</p>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="neon-subtitle text-lg font-bold uppercase tracking-wide">What the audit checks</h2>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <% groups.forEach(function (group) { %>
+        <article class="neon-card p-4">
+          <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+            <%= group.label %>
+          </h3>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-400">
+            <% checks.filter(function (c) { return c.group === group.id; }).forEach(function (check) { %>
+              <li class="flex gap-2">
+                <span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-fuchsia-400/80"></span>
+                <span><%= check.label %></span>
+              </li>
+            <% }) %>
+          </ul>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/foot') %>

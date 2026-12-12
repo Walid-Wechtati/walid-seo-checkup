@@ -1,0 +1,91 @@
+<%- include('partials/head') %>
+
+<main class="mx-auto max-w-5xl px-4 py-10">
+  <a href="/" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 hover:text-cyan-200">&larr; Check another page</a>
+
+  <section class="neon-frame mt-5 p-6">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="min-w-0">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-500">Audit report</p>
+        <h1 class="neon-title mt-1 truncate text-2xl font-bold"><%= report.host %></h1>
+        <p class="mt-1 truncate text-sm text-slate-500"><%= report.finalUrl %></p>
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs uppercase tracking-wide text-slate-500">
+          <span>Status <strong class="text-slate-200"><%= report.statusCode %></strong></span>
+          <span>Answer <strong class="text-slate-200"><%= report.responseTimeMs %> ms</strong></span>
+          <span>HTML <strong class="text-slate-200"><%= Math.round(report.bytes / 1024) %> KB</strong></span>
+          <span>Words <strong class="text-slate-200"><%= report.wordCount %></strong></span>
+          <span>Links <strong class="text-slate-200"><%= report.linksChecked %></strong></span>
+          <span>Redirects <strong class="text-slate-200"><%= report.redirects.length %></strong></span>
+        </div>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-4">
+        <div class="relative h-28 w-28 rounded-full" style="background: conic-gradient(#22d3ee <%= report.score %>, #1e293b 0)">
+          <div class="absolute inset-2 flex flex-col items-center justify-center rounded-full bg-[#070d1b]">
+            <span class="text-3xl font-bold text-white"><%= report.score %></span>
+            <span class="text-[10px] uppercase tracking-widest text-slate-500">out of 100</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-100"><%= report.grade.label %></p>
+          <p class="mt-1 space-x-1 text-xs uppercase tracking-wide">
+            <span class="text-emerald-300"><%= report.counts.pass %> pass</span>
+            <span class="text-slate-600">&middot;</span>
+            <span class="text-amber-300"><%= report.counts.warn %> warn</span>
+            <span class="text-slate-600">&middot;</span>
+            <span class="text-rose-300"><%= report.counts.fail %> fail</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <form action="/audit/pdf" method="post" class="mt-4">
+    <input type="hidden" name="url" value="<%= report.url %>" />
+    <button type="submit" class="rounded-lg border border-cyan-400/30 bg-cyan-400/5 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-cyan-200 transition hover:bg-cyan-400/10">
+      Download PDF
+    </button>
+  </form>
+
+  <div class="mt-6 flex flex-wrap gap-3 text-xs text-slate-400">
+    <div class="neon-card px-4 py-2">Words <strong class="text-slate-200"><%= report.wordCount %></strong></div>
+    <div class="neon-card px-4 py-2">Internal links <strong class="text-slate-200"><%= report.linksChecked %></strong></div>
+    <div class="neon-card px-4 py-2">External links <strong class="text-slate-200"><%= report.externalLinks %></strong></div>
+    <div class="neon-card px-4 py-2">Sitemap URLs <strong class="text-slate-200"><%= report.sitemapUrlCount %></strong></div>
+  </div>
+
+  <% report.groups.forEach(function (group) { %>
+    <% var items = report.results.filter(function (item) { return item.group === group.id; }); %>
+    <section class="mt-8">
+      <h2 class="neon-subtitle text-sm font-bold uppercase tracking-[0.2em]"><%= group.label %></h2>
+      <ul class="mt-3 space-y-2">
+        <% items.forEach(function (item) { %>
+          <li class="neon-card p-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold tracking-widest ring-1 <%= badge[item.status] %>">
+                <%= item.status.toUpperCase() %>
+              </span>
+              <span class="text-sm font-medium text-slate-100"><%= item.label %></span>
+              <span class="ml-auto text-[10px] uppercase tracking-widest text-slate-600">weight <%= item.weight %></span>
+            </div>
+            <p class="mt-2 break-words text-sm text-slate-400"><%= item.message %></p>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  <% }) %>
+
+  <section class="neon-card mt-8 p-5">
+    <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-slate-300">How the score works</h2>
+    <p class="mt-2 text-sm text-slate-400">
+      Each check has a weight. A pass earns the full weight, a warning earns half, and a fail earns zero.
+      The score is the total earned out of 100. Core Web Vitals need a real browser, so they do not change the score.
+    </p>
+  </section>
+
+  <div class="mt-8">
+    <a href="/" class="btn-neon inline-block px-6 py-3 text-sm uppercase tracking-wide">Check another page</a>
+  </div>
+</main>
+
+<%- include('partials/foot') %>

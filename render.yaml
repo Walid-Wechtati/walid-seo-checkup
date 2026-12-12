@@ -1,0 +1,12 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Connect the GitHub repo on Render, and Render reads this file.
+# All app settings use the defaults in .env.example, so no env vars are needed.
+
+services:
+  - type: web
+    name: seo-audit-dashboard
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install && npm run build:css
+    startCommand: npm start
