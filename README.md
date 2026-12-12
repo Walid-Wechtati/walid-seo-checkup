@@ -4,7 +4,9 @@ A small web tool that checks the SEO health of any page. You enter a URL, the to
 
 Built as a portfolio project by **Walid Ouechtati**, webmaster and web developer.
 
-**Live demo:** add your Render URL here after the first deploy. See [Deploy on Render](#deploy-on-render).
+**Live demo:** **[seo-audit-dashboard-7tuq.onrender.com](https://seo-audit-dashboard-7tuq.onrender.com)**
+
+> The demo runs on Render's free plan. It sleeps after 15 minutes without traffic, so the first load can take up to a minute.
 
 ## Screenshots
 
