@@ -1,3 +1,4 @@
+const fs = require('node:fs');
 const path = require('node:path');
 const express = require('express');
 
@@ -9,10 +10,14 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// A small profile photo. The top bar shows it only when the file exists.
+const AVATAR_FILE = path.join(__dirname, '..', 'public', 'img', 'avatar.jpg');
+
 // Contact details for the footer of every page.
 app.use((req, res, next) => {
   res.locals.author = AUTHOR;
   res.locals.tool = TOOL;
+  res.locals.avatar = fs.existsSync(AVATAR_FILE) ? '/img/avatar.jpg' : null;
   next();
 });
 

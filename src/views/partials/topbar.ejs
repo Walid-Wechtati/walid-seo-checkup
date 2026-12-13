@@ -1,7 +1,15 @@
 <header class="sticky top-0 z-40 border-b border-white/5 bg-[#070d1b]/90 backdrop-blur">
   <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2">
     <a href="/" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 transition hover:text-white">
-      <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+      <% if (avatar) { %>
+        <img
+          src="<%= avatar %>"
+          alt="<%= author.name %>"
+          class="h-6 w-6 rounded-full object-cover object-top ring-1 ring-cyan-400/40"
+        />
+      <% } else { %>
+        <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+      <% } %>
       SEO Audit
     </a>
 
