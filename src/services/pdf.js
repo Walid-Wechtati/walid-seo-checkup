@@ -118,6 +118,7 @@ function buildPdf(report) {
     doc.font('Helvetica').fillColor(MUTED).text(`Name: ${AUTHOR.name}`, { width });
     doc.text(`Email: ${AUTHOR.email}`, { width });
     doc.text(`GitHub: ${AUTHOR.github}`, { width });
+    doc.text(`LinkedIn: ${AUTHOR.linkedin}`, { width });
     doc.text(`Reference: ${reference}  |  Tool version ${TOOL.version}`, { width });
 
     // Footer on every page
