@@ -1,4 +1,4 @@
-# SEO Audit Dashboard
+# SEO Site Checkup
 
 A small web tool that checks the SEO health of any page. You enter a URL, the tool reads the page, and it gives you a score out of 100 with a list of clear fixes.
 
@@ -133,7 +133,7 @@ You do not need to add environment variables. The app uses the defaults in `.env
 
 **3. Wait for the build**
 
-The first build takes about 2 minutes. When the log says `SEO Audit Dashboard is running`, the URL is ready, for example `https://seo-audit-dashboard.onrender.com`.
+The first build takes about 2 minutes. When the log says `SEO Site Checkup is running`, the URL is ready, for example `https://seo-audit-dashboard.onrender.com`.
 
 **4. Test the live site**
 
