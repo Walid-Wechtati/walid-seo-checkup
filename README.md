@@ -109,7 +109,7 @@ Render free plan is enough. The file `render.yaml` holds the settings.
 git checkout -b main
 git add -A
 git commit -m "SEO audit dashboard: 30 checks, PDF report, 49 tests"
-git remote add origin https://github.com/walid-ouechtati/SEO-SITE-CHECKUP-.git
+git remote add origin https://github.com/WalidOuechtati/walid-seo-checkup.git
 git push -u origin main
 ```
 
@@ -117,7 +117,7 @@ git push -u origin main
 
 - Sign up at <https://render.com> with your GitHub account.
 - Click **New** then **Blueprint**.
-- Choose the `SEO-SITE-CHECKUP-` repository. Render reads `render.yaml`.
+- Choose the `walid-seo-checkup` repository. Render reads `render.yaml`.
 - Click **Apply**. The free plan and the Frankfurt region are already set.
 
 If Blueprint does not work, use **New** then **Web Service** with these values:
