@@ -1,8 +1,8 @@
 # Walid SEO Checkup
 
-**Walid SEO Checkup** is a free page SEO checker by **Walid Ouechtati**. It checks the SEO health of any page. You enter a URL, the tool reads the page, and it gives you a score out of 100 with a list of clear fixes.
+**Walid SEO Checkup** is a free page SEO checker by **Walid Wechtati**. It checks the SEO health of any page. You enter a URL, the tool reads the page, and it gives you a score out of 100 with a list of clear fixes.
 
-Built as a portfolio project by **Walid Ouechtati**, full-stack web developer.
+Built as a portfolio project by **Walid Wechtati**, full-stack web developer.
 
 **Live demo:** **[seo-audit-dashboard-7tuq.onrender.com](https://seo-audit-dashboard-7tuq.onrender.com)**
 
@@ -116,7 +116,7 @@ Render free plan is enough. The file `render.yaml` holds the settings.
 git checkout -b main
 git add -A
 git commit -m "Walid SEO Checkup: 30 checks, PDF report, 49 tests"
-git remote add origin https://github.com/WalidOuechtati/walid-seo-checkup.git
+git remote add origin https://github.com/WalidWechtati/walid-seo-checkup.git
 git push -u origin main
 ```
 

@@ -2,7 +2,7 @@
 // and a manual redirect chain so the report can show every hop.
 
 const USER_AGENT =
-  'WalidSEOCheckup/1.0 (+https://github.com/WalidOuechtati/walid-seo-checkup)';
+  'WalidSEOCheckup/1.0 (+https://github.com/WalidWechtati/walid-seo-checkup)';
 
 const PRIVATE_HOST_PATTERN =
   /^(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i;

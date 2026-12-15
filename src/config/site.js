@@ -1,20 +1,20 @@
 // Contact details and tool facts. One place for the report page, the PDF and the footer.
 
 const AUTHOR = {
-  name: 'Walid Ouechtati',
-  initials: 'WO',
+  name: 'Walid Wechtati',
+  initials: 'WW',
   email: 'walid.infowork@gmail.com',
-  github: 'https://github.com/WalidOuechtati',
-  linkedin: 'https://www.linkedin.com/in/ouechtati-walid-5916a3180',
+  github: 'https://github.com/WalidWechtati',
+  linkedin: 'https://www.linkedin.com/in/wechtati-walid-5916a3180',
   // Short text for the long LinkedIn address.
-  linkedinShort: 'linkedin.com/in/ouechtati-walid',
+  linkedinShort: 'linkedin.com/in/wechtati-walid',
 };
 
 const SITE = {
   name: 'Walid SEO Checkup',
   url: (process.env.SITE_URL || 'https://seo-audit-dashboard-7tuq.onrender.com').replace(/\/$/, ''),
   description:
-    'Walid SEO Checkup is a free page SEO checker by Walid Ouechtati. It scans any web page and gives a clear SEO report with a score out of 100, a list of fixes, and a PDF export.',
+    'Walid SEO Checkup is a free page SEO checker by Walid Wechtati. It scans any web page and gives a clear SEO report with a score out of 100, a list of fixes, and a PDF export.',
 };
 
 const TOOL = {
