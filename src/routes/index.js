@@ -10,7 +10,7 @@ const router = express.Router();
 
 function renderHome(req, res, status, extra = {}) {
   res.status(status).render('index', {
-    title: 'SEO Audit Dashboard',
+    title: 'SEO Site Checkup',
     groups: CHECK_GROUPS,
     checks: CHECKS,
     error: null,
