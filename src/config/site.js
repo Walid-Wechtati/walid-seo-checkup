@@ -4,7 +4,7 @@ const AUTHOR = {
   name: 'Walid Wechtati',
   initials: 'WW',
   email: 'walid.infowork@gmail.com',
-  github: 'https://github.com/WalidWechtati',
+  github: 'https://github.com/Walid-Wechtati',
   linkedin: 'https://www.linkedin.com/in/wechtati-walid-5916a3180',
   // Short text for the long LinkedIn address.
   linkedinShort: 'linkedin.com/in/wechtati-walid',

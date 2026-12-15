@@ -116,7 +116,7 @@ Render free plan is enough. The file `render.yaml` holds the settings.
 git checkout -b main
 git add -A
 git commit -m "Walid SEO Checkup: 30 checks, PDF report, 49 tests"
-git remote add origin https://github.com/WalidWechtati/walid-seo-checkup.git
+git remote add origin https://github.com/Walid-Wechtati/walid-seo-checkup.git
 git push -u origin main
 ```
 
