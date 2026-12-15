@@ -55,18 +55,25 @@ Each scored check has a weight. The weights add up to 100.
 ├── server.js                 # Entry point, starts the server
 ├── src/
 │   ├── app.js                # Express setup, middleware, error pages
+│   ├── config/
+│   │   └── site.js           # Tool name, author links and text for the page and PDF
 │   ├── routes/
-│   │   └── index.js          # GET / (form), POST /audit (report)
+│   │   └── index.js          # GET /, POST /audit, /robots.txt, /sitemap.xml
 │   ├── services/
-│   │   ├── audit.js          # Audit engine (step 2)
-│   │   └── checks/
-│   │       └── index.js      # Check list, groups and weights
+│   │   ├── audit.js          # Audit engine
+│   │   ├── checks/
+│   │   │   └── index.js      # Check list, groups and weights
+│   │   ├── fetcher.js        # Fetch the page and follow redirects
+│   │   ├── links.js          # Internal link checker
+│   │   ├── pdf.js            # PDF report
+│   │   └── site.js           # Read robots.txt and sitemap.xml
 │   ├── styles/
 │   │   └── tailwind.css      # Tailwind source
 │   └── views/
 │       ├── index.ejs         # Home page and URL form
+│       ├── report.ejs        # Audit report page
 │       ├── error.ejs         # Error page
-│       └── partials/         # Shared head and footer
+│       └── partials/         # Shared head, top bar and footer
 ├── public/
 │   └── css/                  # Built Tailwind CSS (committed for deploy)
 ├── .env.example
@@ -75,7 +82,7 @@ Each scored check has a weight. The weights add up to 100.
 
 ## Run it locally
 
-Requirements: Node.js 18 or newer.
+Requirements: Node.js 20 or newer.
 
 ```bash
 npm install
@@ -108,7 +115,7 @@ Render free plan is enough. The file `render.yaml` holds the settings.
 ```bash
 git checkout -b main
 git add -A
-git commit -m "SEO audit dashboard: 30 checks, PDF report, 49 tests"
+git commit -m "Walid SEO Checkup: 30 checks, PDF report, 49 tests"
 git remote add origin https://github.com/WalidOuechtati/walid-seo-checkup.git
 git push -u origin main
 ```
@@ -165,16 +172,16 @@ Copy the Render URL and replace the line at the top of this file.
 ## Roadmap
 
 - [x] **Step 1** Project structure, home page with the URL form, README
-- [x] **Step 2** Audit engine: fetch the page, parse the HTML, run the 16 checks
+- [x] **Step 2** Audit engine: fetch the page, parse the HTML, run the 30 checks
 - [x] **Step 3** Report page: score circle, grouped results, pass / warn / fail states
 - [x] **Step 4** Internal link checker with a time limit
 - [x] **Step 5** PDF export of the report
-- [x] **Step 6** Tests for the 16 checks, the score engine, the PDF and URL validation
+- [x] **Step 6** Tests for the 30 checks, the score engine, the PDF and URL validation
 - [x] **Step 7** Deploy on Render with a `render.yaml` blueprint
 
 ## Status
 
-Steps 1 to 5 are done. The form runs a real audit and shows a dark neon report: score out of 100, grouped results and a message for each check. The report page also has a **Download PDF** button.
+Steps 1 to 7 are done. The form runs a real audit and shows a dark neon report: score out of 100, grouped results and a message for each check. The report page also has a **Download PDF** button.
 
 The audit also reads `robots.txt` and the sitemap, follows the redirect chain and checks how `robots.txt` treats AI crawlers (GPTBot, Google-Extended, CCBot and others).
 
