@@ -43,7 +43,7 @@ function buildPdf(report) {
     }
 
     // Header
-    doc.font('Helvetica-Bold').fontSize(22).fillColor(INK).text('SEO Site Checkup Report');
+    doc.font('Helvetica-Bold').fontSize(22).fillColor(INK).text('Walid SEO Checkup Report');
     doc.moveDown(0.2);
     doc.font('Helvetica').fontSize(10).fillColor(MUTED).text(report.finalUrl, { width });
     doc.fontSize(9).text(
@@ -140,7 +140,7 @@ function buildPdf(report) {
         .fontSize(7.5)
         .fillColor('#94a3b8')
         .text(
-          `SEO Site Checkup v${TOOL.version}  |  ${report.host}  |  ${reference}  |  page ${index + 1} of ${range.count}`,
+          `Walid SEO Checkup v${TOOL.version}  |  ${report.host}  |  ${reference}  |  page ${index + 1} of ${range.count}`,
           left,
           doc.page.height - 60,
           { width, align: 'center', lineBreak: false },

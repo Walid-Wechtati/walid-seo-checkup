@@ -1,8 +1,8 @@
-# SEO Site Checkup
+# Walid SEO Checkup
 
-A small web tool that checks the SEO health of any page. You enter a URL, the tool reads the page, and it gives you a score out of 100 with a list of clear fixes.
+**Walid SEO Checkup** is a free page SEO checker by **Walid Ouechtati**. It checks the SEO health of any page. You enter a URL, the tool reads the page, and it gives you a score out of 100 with a list of clear fixes.
 
-Built as a portfolio project by **Walid Ouechtati**, webmaster and web developer.
+Built as a portfolio project by **Walid Ouechtati**, full-stack web developer.
 
 **Live demo:** **[seo-audit-dashboard-7tuq.onrender.com](https://seo-audit-dashboard-7tuq.onrender.com)**
 
@@ -109,7 +109,7 @@ Render free plan is enough. The file `render.yaml` holds the settings.
 git checkout -b main
 git add -A
 git commit -m "SEO audit dashboard: 30 checks, PDF report, 49 tests"
-git remote add origin https://github.com/USERNAME/seo-audit-dashboard.git
+git remote add origin https://github.com/walid-ouechtati/SEO-SITE-CHECKUP-.git
 git push -u origin main
 ```
 
@@ -117,7 +117,7 @@ git push -u origin main
 
 - Sign up at <https://render.com> with your GitHub account.
 - Click **New** then **Blueprint**.
-- Choose the `seo-audit-dashboard` repository. Render reads `render.yaml`.
+- Choose the `SEO-SITE-CHECKUP-` repository. Render reads `render.yaml`.
 - Click **Apply**. The free plan and the Frankfurt region are already set.
 
 If Blueprint does not work, use **New** then **Web Service** with these values:
@@ -133,7 +133,7 @@ You do not need to add environment variables. The app uses the defaults in `.env
 
 **3. Wait for the build**
 
-The first build takes about 2 minutes. When the log says `SEO Site Checkup is running`, the URL is ready, for example `https://seo-audit-dashboard.onrender.com`.
+The first build takes about 2 minutes. When the log says `Walid SEO Checkup is running`, the URL is ready, for example `https://seo-audit-dashboard.onrender.com`.
 
 **4. Test the live site**
 
@@ -156,6 +156,7 @@ Copy the Render URL and replace the line at the top of this file.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `PORT` | `3000` | Server port |
+| `SITE_URL` | `https://seo-audit-dashboard-7tuq.onrender.com` | Public address used in the canonical link, the sitemap and `robots.txt` |
 | `FETCH_TIMEOUT_MS` | `10000` | Timeout for one page request |
 | `MAX_LINKS_TO_CHECK` | `20` | Maximum internal links checked per audit |
 | `MAX_REDIRECTS` | `5` | Maximum redirects the audit follows |

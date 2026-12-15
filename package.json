@@ -1,8 +1,8 @@
 {
-  "name": "seo-audit-dashboard",
+  "name": "walid-seo-checkup",
   "version": "0.1.0",
   "private": true,
-  "description": "Scan a web page and get a clear SEO report: meta tags, headings, images, links, social tags and speed hints.",
+  "description": "Walid SEO Checkup: scan a web page and get a clear SEO report with a score, a list of fixes, and a PDF export.",
   "main": "server.js",
   "engines": {
     "node": ">=20"

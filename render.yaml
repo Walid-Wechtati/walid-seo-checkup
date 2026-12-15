@@ -4,7 +4,7 @@
 
 services:
   - type: web
-    name: seo-audit-dashboard
+    name: walid-seo-checkup
     runtime: node
     plan: free
     region: frankfurt

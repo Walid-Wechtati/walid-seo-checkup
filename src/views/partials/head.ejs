@@ -3,8 +3,30 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title><%= title === 'SEO Site Checkup' ? title : title + ' | SEO Site Checkup' %></title>
-    <meta name="description" content="Scan a web page and get a clear SEO report with a score and a list of fixes." />
+    <% var indexable = !locals.noindex; %>
+    <% var canonicalUrl = locals.canonicalPath ? site.url + locals.canonicalPath : ''; %>
+    <% var fullTitle = title === site.name ? title : title + ' | ' + site.name; %>
+    <% var pageDescription = locals.description || 'Scan any web page and get a clear SEO report with a score out of 100, a list of fixes, and a PDF export. Free tool by Walid Ouechtati.'; %>
+    <title><%= fullTitle %></title>
+    <meta name="description" content="<%= pageDescription %>" />
+    <meta name="author" content="<%= author.name %>" />
+    <meta name="robots" content="<%= indexable ? 'index, follow' : 'noindex, follow' %>" />
+    <% if (indexable && canonicalUrl) { %>
+      <link rel="canonical" href="<%= canonicalUrl %>" />
+    <% } %>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="<%= site.name %>" />
+    <meta property="og:title" content="<%= fullTitle %>" />
+    <meta property="og:description" content="<%= pageDescription %>" />
+    <% if (indexable && canonicalUrl) { %>
+      <meta property="og:url" content="<%= canonicalUrl %>" />
+    <% } %>
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="<%= fullTitle %>" />
+    <meta name="twitter:description" content="<%= pageDescription %>" />
+    <% if (locals.jsonLd && indexable) { %>
+      <script type="application/ld+json"><%- locals.jsonLd %></script>
+    <% } %>
     <link rel="stylesheet" href="/css/app.css" />
   </head>
   <body class="min-h-screen text-slate-200 antialiased">
