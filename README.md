@@ -4,7 +4,7 @@
 
 Built as a portfolio project by **Walid Wechtati**, full-stack web developer.
 
-**Live demo:** **[seo-audit-dashboard-7tuq.onrender.com](https://seo-audit-dashboard-7tuq.onrender.com)**
+**Live demo:** **[walid-seo-checkup.vercel.app](https://walid-seo-checkup.vercel.app/)**
 
 > The demo runs on Render's free plan. It sleeps after 15 minutes without traffic, so the first load can take up to a minute.
 
@@ -163,7 +163,7 @@ Copy the Render URL and replace the line at the top of this file.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `PORT` | `3000` | Server port |
-| `SITE_URL` | `https://seo-audit-dashboard-7tuq.onrender.com` | Public address used in the canonical link, the sitemap and `robots.txt` |
+| `SITE_URL` | `https://walid-seo-checkup.vercel.app` | Public address used in the canonical link, the sitemap and `robots.txt` |
 | `FETCH_TIMEOUT_MS` | `10000` | Timeout for one page request |
 | `MAX_LINKS_TO_CHECK` | `20` | Maximum internal links checked per audit |
 | `MAX_REDIRECTS` | `5` | Maximum redirects the audit follows |

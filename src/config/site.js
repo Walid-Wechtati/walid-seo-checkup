@@ -12,7 +12,7 @@ const AUTHOR = {
 
 const SITE = {
   name: 'Walid SEO Checkup',
-  url: (process.env.SITE_URL || 'https://seo-audit-dashboard-7tuq.onrender.com').replace(/\/$/, ''),
+  url: (process.env.SITE_URL || 'https://walid-seo-checkup.vercel.app').replace(/\/$/, ''),
   description:
     'Walid SEO Checkup is a free page SEO checker by Walid Wechtati. It scans any web page and gives a clear SEO report with a score out of 100, a list of fixes, and a PDF export.',
 };
